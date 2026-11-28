@@ -4,6 +4,12 @@ import { PostgresOportunidadeRepository } from './repositories/postgres-oportuni
 import { OportunidadeService } from './services/oportunidade-service.js'
 import { OportunidadeController } from './controllers/oportunidade-controller.js'
 import { criarRotasOportunidades } from './routes/oportunidade-routes.js'
+
+import { PostgresUsuarioRepository } from './repositories/postgres-usuario-repository.js'
+import { UsuarioService } from './services/usuario-service.js'
+import { UsuarioController } from './controllers/usuario-controller.js'
+import { criarRotasUsuarios } from './routes/usuario-routes.js'
+
 import { tratarErros } from './middlewares/tratar-erros.js'
 
 export const app = express()
@@ -14,6 +20,12 @@ app.use(express.json())
 const oportunidadeRepository = new PostgresOportunidadeRepository(pool)
 const oportunidadeService = new OportunidadeService(oportunidadeRepository)
 const oportunidadeController = new OportunidadeController(oportunidadeService)
+
+const usuarioRepository = new PostgresUsuarioRepository(pool)
+const usuarioService = new UsuarioService(usuarioRepository)
+const usuarioController = new UsuarioController(usuarioService)
+
+app.use('/usuarios', criarRotasUsuarios(usuarioController))
 
 app.use('/oportunidades', criarRotasOportunidades(oportunidadeController))
 
