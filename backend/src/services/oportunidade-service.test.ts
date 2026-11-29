@@ -1,7 +1,12 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import { OportunidadeService } from './oportunidade-service.js'
 import { InMemoryOportunidadeRepository } from '../repositories/in-memory-oportunidade-repository.js'
-import { ValidacaoError } from '../errors/erros.js'
+import {
+  ConflitoError,
+  NaoEncontradoError,
+  ProibidoError,
+  ValidacaoError,
+} from '../errors/erros.js'
 import type { Oportunidade } from '../domain/oportunidade.js'
 
 function criarOportunidade(dados: Partial<Oportunidade>): Oportunidade {
@@ -174,5 +179,116 @@ describe('OportunidadeService.criar', () => {
     await expect(
       service.criar(PUBLICADOR, { ...dadosValidos, contatoLink: 'http://exemplo.com' }),
     ).rejects.toThrow(ValidacaoError)
+  })
+})
+
+describe('OportunidadeService — detalhe, minhas, editar e encerrar', () => {
+  let repositorio: InMemoryOportunidadeRepository
+  let service: OportunidadeService
+
+  const DONO = 'publicador-dono'
+  const OUTRO = 'publicador-outro'
+
+  const dadosValidos = {
+    titulo: 'Estágio em TI',
+    descricao: 'Estágio para estudantes de tecnologia da informação.',
+    tipo: 'ESTAGIO',
+    contatoEmail: 'vagas@exemplo.com',
+  }
+
+  beforeEach(() => {
+    repositorio = new InMemoryOportunidadeRepository()
+    service = new OportunidadeService(repositorio)
+  })
+
+  it('detalhe público devolve oportunidade aberta', async () => {
+    const criada = await service.criar(DONO, dadosValidos)
+
+    const encontrada = await service.buscarPublica(criada.id)
+
+    expect(encontrada.titulo).toBe('Estágio em TI')
+  })
+
+  it('detalhe público de oportunidade inexistente dá NaoEncontradoError', async () => {
+    await expect(service.buscarPublica('id-que-nao-existe')).rejects.toThrow(NaoEncontradoError)
+  })
+
+  it('RN06 — detalhe público não mostra oportunidade encerrada', async () => {
+    const criada = await service.criar(DONO, dadosValidos)
+    await service.encerrar(criada.id, DONO)
+
+    await expect(service.buscarPublica(criada.id)).rejects.toThrow(NaoEncontradoError)
+  })
+
+  it('minhas oportunidades lista só as do publicador, inclusive encerradas', async () => {
+    const minha = await service.criar(DONO, dadosValidos)
+    await service.criar(OUTRO, { ...dadosValidos, titulo: 'Vaga de outra pessoa' })
+    await service.encerrar(minha.id, DONO)
+
+    const minhas = await service.listarDoPublicador(DONO)
+
+    expect(minhas).toHaveLength(1)
+    expect(minhas[0]?.status).toBe('ENCERRADA')
+  })
+
+  it('o dono edita a própria oportunidade', async () => {
+    const criada = await service.criar(DONO, dadosValidos)
+
+    const editada = await service.editar(criada.id, DONO, {
+      ...dadosValidos,
+      titulo: 'Estágio em TI — vagas ampliadas',
+    })
+
+    expect(editada.titulo).toBe('Estágio em TI — vagas ampliadas')
+  })
+
+  it('RN02 — outro usuário não pode editar', async () => {
+    const criada = await service.criar(DONO, dadosValidos)
+
+    await expect(service.editar(criada.id, OUTRO, dadosValidos)).rejects.toThrow(ProibidoError)
+  })
+
+  it('RN02 — outro usuário não pode encerrar', async () => {
+    const criada = await service.criar(DONO, dadosValidos)
+
+    await expect(service.encerrar(criada.id, OUTRO)).rejects.toThrow(ProibidoError)
+  })
+
+  it('RN03 a RN05 também valem na edição', async () => {
+    const criada = await service.criar(DONO, dadosValidos)
+
+    await expect(
+      service.editar(criada.id, DONO, { ...dadosValidos, titulo: 'Oi' }),
+    ).rejects.toThrow(ValidacaoError)
+  })
+
+  it('RN07 — encerrar muda o status e registra a data, sem apagar', async () => {
+    const criada = await service.criar(DONO, dadosValidos)
+
+    const encerrada = await service.encerrar(criada.id, DONO)
+
+    expect(encerrada.status).toBe('ENCERRADA')
+    expect(encerrada.encerradoEm).toBeInstanceOf(Date)
+    expect(repositorio.oportunidades).toHaveLength(1)
+  })
+
+  it('RN07 — não é possível encerrar duas vezes', async () => {
+    const criada = await service.criar(DONO, dadosValidos)
+    await service.encerrar(criada.id, DONO)
+
+    await expect(service.encerrar(criada.id, DONO)).rejects.toThrow(ConflitoError)
+  })
+
+  it('RN08 — oportunidade encerrada não pode ser editada', async () => {
+    const criada = await service.criar(DONO, dadosValidos)
+    await service.encerrar(criada.id, DONO)
+
+    await expect(service.editar(criada.id, DONO, dadosValidos)).rejects.toThrow(ConflitoError)
+  })
+
+  it('editar oportunidade inexistente dá NaoEncontradoError', async () => {
+    await expect(service.editar('id-que-nao-existe', DONO, dadosValidos)).rejects.toThrow(
+      NaoEncontradoError,
+    )
   })
 })
