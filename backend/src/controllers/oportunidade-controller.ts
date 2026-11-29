@@ -15,8 +15,32 @@ export class OportunidadeController {
     res.status(200).json(oportunidades)
   }
 
+  detalhar = async (req: Request, res: Response) => {
+    const oportunidade = await this.service.buscarPublica(String(req.params.id))
+    res.status(200).json(oportunidade)
+  }
+
+  listarMinhas = async (_req: Request, res: Response) => {
+    const oportunidades = await this.service.listarDoPublicador(res.locals.usuarioId)
+    res.status(200).json(oportunidades)
+  }
+
   criar = async (req: Request, res: Response) => {
     const oportunidade = await this.service.criar(res.locals.usuarioId, req.body ?? {})
     res.status(201).json(oportunidade)
+  }
+
+  editar = async (req: Request, res: Response) => {
+    const oportunidade = await this.service.editar(
+      String(req.params.id),
+      res.locals.usuarioId,
+      req.body ?? {},
+    )
+    res.status(200).json(oportunidade)
+  }
+
+  encerrar = async (req: Request, res: Response) => {
+    const oportunidade = await this.service.encerrar(String(req.params.id), res.locals.usuarioId)
+    res.status(200).json(oportunidade)
   }
 }

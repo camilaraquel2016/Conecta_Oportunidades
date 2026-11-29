@@ -1,5 +1,6 @@
 import type { Oportunidade } from '../domain/oportunidade.js'
 import type {
+  DadosEditaveis,
   FiltroOportunidades,
   NovaOportunidade,
   OportunidadeRepository,
@@ -18,6 +19,16 @@ export class InMemoryOportunidadeRepository implements OportunidadeRepository {
       .sort((a, b) => b.criadoEm.getTime() - a.criadoEm.getTime())
   }
 
+  async listarPorPublicador(publicadorId: string): Promise<Oportunidade[]> {
+    return this.oportunidades
+      .filter((op) => op.publicadorId === publicadorId)
+      .sort((a, b) => b.criadoEm.getTime() - a.criadoEm.getTime())
+  }
+
+  async buscarPorId(id: string): Promise<Oportunidade | null> {
+    return this.oportunidades.find((op) => op.id === id) ?? null
+  }
+
   async criar(dados: NovaOportunidade): Promise<Oportunidade> {
     const oportunidade: Oportunidade = {
       ...dados,
@@ -26,6 +37,27 @@ export class InMemoryOportunidadeRepository implements OportunidadeRepository {
       encerradoEm: null,
     }
     this.oportunidades.push(oportunidade)
+    return oportunidade
+  }
+
+  async atualizar(id: string, dados: DadosEditaveis): Promise<Oportunidade> {
+    const oportunidade = this.buscarOuFalhar(id)
+    Object.assign(oportunidade, dados)
+    return oportunidade
+  }
+
+  async encerrar(id: string, data: Date): Promise<Oportunidade> {
+    const oportunidade = this.buscarOuFalhar(id)
+    oportunidade.status = 'ENCERRADA'
+    oportunidade.encerradoEm = data
+    return oportunidade
+  }
+
+  private buscarOuFalhar(id: string): Oportunidade {
+    const oportunidade = this.oportunidades.find((op) => op.id === id)
+    if (!oportunidade) {
+      throw new Error(`Oportunidade ${id} não existe no repositório em memória`)
+    }
     return oportunidade
   }
 }
