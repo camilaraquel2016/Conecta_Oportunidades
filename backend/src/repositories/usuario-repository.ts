@@ -9,4 +9,5 @@ export interface NovoUsuario {
 export interface UsuarioRepository {
   buscarPorEmail(email: string): Promise<Usuario | null>
   criar(dados: NovoUsuario): Promise<Usuario>
+  buscarPorId(id: string): Promise<Usuario | null>
 }

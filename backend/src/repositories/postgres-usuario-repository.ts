@@ -30,7 +30,16 @@ export class PostgresUsuarioRepository implements UsuarioRepository {
       throw erro
     }
   }
+
+  async buscarPorId(id: string): Promise<Usuario | null> {
+    const resultado = await this.pool.query('SELECT * FROM usuarios WHERE id = $1', [id])
+    const linha = resultado.rows[0]
+    return linha ? paraUsuario(linha) : null
+  }
+  
 }
+
+
 
 function paraUsuario(linha: any): Usuario {
   return {

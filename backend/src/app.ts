@@ -10,6 +10,12 @@ import { UsuarioService } from './services/usuario-service.js'
 import { UsuarioController } from './controllers/usuario-controller.js'
 import { criarRotasUsuarios } from './routes/usuario-routes.js'
 
+import { JWT_SECRET, JWT_EXPIRACAO } from './config.js'
+import { AuthService } from './services/auth-service.js'
+import { AuthController } from './controllers/auth-controller.js'
+import { criarRotasAuth } from './routes/auth-routes.js'
+import { criarMiddlewareAutenticacao } from './middlewares/autenticar.js'
+
 import { tratarErros } from './middlewares/tratar-erros.js'
 
 export const app = express()
@@ -25,9 +31,17 @@ const usuarioRepository = new PostgresUsuarioRepository(pool)
 const usuarioService = new UsuarioService(usuarioRepository)
 const usuarioController = new UsuarioController(usuarioService)
 
+const autenticar = criarMiddlewareAutenticacao(JWT_SECRET)
+const authService = new AuthService(usuarioRepository, JWT_SECRET, JWT_EXPIRACAO)
+const authController = new AuthController(authService)
+
+
 app.use('/usuarios', criarRotasUsuarios(usuarioController))
 
 app.use('/oportunidades', criarRotasOportunidades(oportunidadeController))
+
+app.use('/auth', criarRotasAuth(authController, autenticar))
+
 
 app.get('/health', async (_req, res) => {
   try {
@@ -38,5 +52,6 @@ app.get('/health', async (_req, res) => {
     res.status(503).json({ status: 'erro', banco: 'indisponível' })
   }
 })
+
 
 app.use(tratarErros)
