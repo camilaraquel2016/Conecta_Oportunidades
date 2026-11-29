@@ -12,7 +12,7 @@ Especificação completa e regras de negócio: [`docs/especificacao.md`](docs/es
 
 - **Front-end:** React + TypeScript (Vite), pasta `frontend/`
 - **Back-end:** Node.js + Express + TypeScript, pasta `backend/`
-- **Banco:** PostgreSQL — localmente roda em container Docker (desenvolvimento e testes); o site publicado usa o PostgreSQL do Supabase (produção).
+- **Banco:** PostgreSQL rodando em container Docker (Docker Compose). O projeto roda apenas localmente.
 - **Testes:** Vitest (+ Supertest para rotas)
 - **Autenticação:** própria — senha com bcrypt, sessão via JWT
 
@@ -24,7 +24,7 @@ Camadas, com dependência sempre de cima para baixo:
 routes → controllers → services → repositories → banco
 ```
 
-- **controllers:** leem a requisição, validam o formato (Zod) e devolvem status HTTP. Sem regra de negócio.
+- **controllers:** leem a requisição e devolvem status HTTP. Sem regra de negócio.
 - **services:** contêm TODAS as regras de negócio (RN01–RN10). Não importam Express nem SQL.
 - **repositories:** apenas acesso a dados (SQL). Expostos por interface, para que os services possam ser testados com repositórios em memória.
 
@@ -36,8 +36,9 @@ routes → controllers → services → repositories → banco
 4. Usar apenas dados fictícios em seeds, testes e exemplos.
 5. Não adicionar dependências sem justificar o motivo.
 6. Código, nomes de variáveis e mensagens podem ser em português; manter consistência dentro de cada arquivo.
+7. Não inventar resultados de testes, tempos, custos ou métricas. Resultados só valem se vierem de execução real.
 
 
 ## Registro de uso de IA
 
-Toda contribuição relevante de IA deve ser anotada em [`docs/registro-ia.md`](docs/registro-ia.md): ferramenta/modelo, tarefa, o que foi aceito, o que foi alterado e como foi verificado.
+Toda contribuição relevante de IA deve ser anotada em [`docs/registro_ia.md`](docs/registro_ia.md): ferramenta/modelo, tarefa, o que foi aceito, o que foi alterado e como foi verificado.
