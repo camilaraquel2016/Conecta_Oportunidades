@@ -13,4 +13,8 @@ export class InMemoryUsuarioRepository implements UsuarioRepository {
     this.usuarios.push(usuario)
     return usuario
   }
+
+  async buscarPorId(id: string): Promise<Usuario | null> {
+    return this.usuarios.find((u) => u.id === id) ?? null
+  }
 }
