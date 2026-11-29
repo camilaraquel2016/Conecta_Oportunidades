@@ -83,3 +83,96 @@ describe('OportunidadeService.listarVitrine', () => {
     expect(resultado).toHaveLength(2)
   })
 })
+
+
+describe('OportunidadeService.criar', () => {
+  let repositorio: InMemoryOportunidadeRepository
+  let service: OportunidadeService
+
+  const PUBLICADOR = 'publicador-1'
+
+  const dadosValidos = {
+    titulo: 'Estágio em TI',
+    descricao: 'Estágio para estudantes de tecnologia da informação.',
+    tipo: 'ESTAGIO',
+    contatoEmail: 'vagas@exemplo.com',
+  }
+
+  beforeEach(() => {
+    repositorio = new InMemoryOportunidadeRepository()
+    service = new OportunidadeService(repositorio)
+  })
+
+  it('cria oportunidade aberta ligada ao publicador', async () => {
+    const criada = await service.criar(PUBLICADOR, dadosValidos)
+
+    expect(criada.publicadorId).toBe(PUBLICADOR)
+    expect(criada.status).toBe('ABERTA')
+    expect(repositorio.oportunidades).toHaveLength(1)
+  })
+
+  it('campos opcionais vazios são gravados como null', async () => {
+    const criada = await service.criar(PUBLICADOR, { ...dadosValidos, local: '   ', contatoLink: '' })
+
+    expect(criada.local).toBeNull()
+    expect(criada.contatoLink).toBeNull()
+  })
+
+  it('RN03 — rejeita título com menos de 5 caracteres', async () => {
+    await expect(service.criar(PUBLICADOR, { ...dadosValidos, titulo: 'Vaga' })).rejects.toThrow(
+      ValidacaoError,
+    )
+  })
+
+  it('RN03 — rejeita descrição com menos de 20 caracteres', async () => {
+    await expect(
+      service.criar(PUBLICADOR, { ...dadosValidos, descricao: 'Muito curta' }),
+    ).rejects.toThrow(ValidacaoError)
+  })
+
+  it('RN04 — rejeita tipo inválido', async () => {
+    await expect(service.criar(PUBLICADOR, { ...dadosValidos, tipo: 'BANANA' })).rejects.toThrow(
+      ValidacaoError,
+    )
+  })
+
+  it('rejeita modalidade inválida', async () => {
+    await expect(
+      service.criar(PUBLICADOR, { ...dadosValidos, modalidade: 'A_DISTANCIA' }),
+    ).rejects.toThrow(ValidacaoError)
+  })
+
+  it('RN05 — rejeita oportunidade sem nenhum contato', async () => {
+    await expect(
+      service.criar(PUBLICADOR, { ...dadosValidos, contatoEmail: undefined }),
+    ).rejects.toThrow('Informe ao menos uma forma de contato')
+  })
+
+  it('RN05 — rejeita e-mail de contato inválido', async () => {
+    await expect(
+      service.criar(PUBLICADOR, { ...dadosValidos, contatoEmail: 'vagas.exemplo.com' }),
+    ).rejects.toThrow(ValidacaoError)
+  })
+
+  it('RN05 — aceita WhatsApp com máscara e guarda só os dígitos', async () => {
+    const criada = await service.criar(PUBLICADOR, {
+      ...dadosValidos,
+      contatoEmail: undefined,
+      contatoWhatsapp: '(86) 90000-0000',
+    })
+
+    expect(criada.contatoWhatsapp).toBe('86900000000')
+  })
+
+  it('RN05 — rejeita WhatsApp sem DDD', async () => {
+    await expect(
+      service.criar(PUBLICADOR, { ...dadosValidos, contatoWhatsapp: '90000-0000' }),
+    ).rejects.toThrow(ValidacaoError)
+  })
+
+  it('RN05 — rejeita link que não é https', async () => {
+    await expect(
+      service.criar(PUBLICADOR, { ...dadosValidos, contatoLink: 'http://exemplo.com' }),
+    ).rejects.toThrow(ValidacaoError)
+  })
+})
