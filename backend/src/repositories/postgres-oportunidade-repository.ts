@@ -1,6 +1,10 @@
 import type { Pool } from 'pg'
 import type { Oportunidade } from '../domain/oportunidade.js'
-import type { FiltroOportunidades, OportunidadeRepository } from './oportunidade-repository.js'
+import type {
+  FiltroOportunidades,
+  NovaOportunidade,
+  OportunidadeRepository,
+} from './oportunidade-repository.js'
 
 export class PostgresOportunidadeRepository implements OportunidadeRepository {
   constructor(private readonly pool: Pool) {}
@@ -16,6 +20,31 @@ export class PostgresOportunidadeRepository implements OportunidadeRepository {
     )
 
     return resultado.rows.map(paraOportunidade)
+  }
+
+  async criar(dados: NovaOportunidade): Promise<Oportunidade> {
+    const resultado = await this.pool.query(
+      `INSERT INTO oportunidades (
+         publicador_id, titulo, descricao, tipo, local, modalidade,
+         contato_email, contato_whatsapp, contato_link, status
+       )
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
+       RETURNING *`,
+      [
+        dados.publicadorId,
+        dados.titulo,
+        dados.descricao,
+        dados.tipo,
+        dados.local,
+        dados.modalidade,
+        dados.contatoEmail,
+        dados.contatoWhatsapp,
+        dados.contatoLink,
+        dados.status,
+      ],
+    )
+
+    return paraOportunidade(resultado.rows[0])
   }
 }
 

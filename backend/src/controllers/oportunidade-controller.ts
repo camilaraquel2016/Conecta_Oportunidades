@@ -14,4 +14,9 @@ export class OportunidadeController {
 
     res.status(200).json(oportunidades)
   }
+
+  criar = async (req: Request, res: Response) => {
+    const oportunidade = await this.service.criar(res.locals.usuarioId, req.body ?? {})
+    res.status(201).json(oportunidade)
+  }
 }

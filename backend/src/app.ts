@@ -38,7 +38,7 @@ const authController = new AuthController(authService)
 
 app.use('/usuarios', criarRotasUsuarios(usuarioController))
 
-app.use('/oportunidades', criarRotasOportunidades(oportunidadeController))
+app.use('/oportunidades', criarRotasOportunidades(oportunidadeController, autenticar))
 
 app.use('/auth', criarRotasAuth(authController, autenticar))
 

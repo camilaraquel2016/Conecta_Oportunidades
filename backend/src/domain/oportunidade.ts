@@ -1,8 +1,10 @@
 export const TIPOS_OPORTUNIDADE = ['EMPREGO', 'ESTAGIO', 'CURSO', 'OFICINA'] as const
 export type TipoOportunidade = (typeof TIPOS_OPORTUNIDADE)[number]
 
+export const MODALIDADES = ['PRESENCIAL', 'REMOTO', 'HIBRIDO'] as const
+export type Modalidade = (typeof MODALIDADES)[number]
+
 export type StatusOportunidade = 'ABERTA' | 'ENCERRADA'
-export type Modalidade = 'PRESENCIAL' | 'REMOTO' | 'HIBRIDO'
 
 export interface Oportunidade {
   id: string
