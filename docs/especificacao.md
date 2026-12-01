@@ -14,14 +14,14 @@ Quem procura emprego, estágio, curso ou oficina depende de oportunidades espalh
 ## 3. Fluxo principal
 
 1. O publicador se cadastra e faz login.
-2. Cadastra uma oportunidade com título, descrição, tipo e ao menos um contato.
+2. Cadastra uma oportunidade com título, descrição, tipo, área de atuação e ao menos um contato.
 3. A oportunidade aparece na vitrine pública.
-4. O visitante filtra por tipo ou busca por texto, abre a oportunidade e clica no contato (e-mail, WhatsApp ou link).
+4. O visitante filtra por tipo e por área ou busca por texto, abre a oportunidade e clica no contato (e-mail, WhatsApp ou link).
 5. O publicador edita ou encerra a oportunidade; a encerrada deixa de aparecer na vitrine.
 
 ## 4. Escopo
 
-**Dentro:** cadastro e login; criar, editar e encerrar oportunidades próprias; vitrine pública com filtro por tipo e busca.
+**Dentro:** cadastro e login; criar, editar e encerrar oportunidades próprias; vitrine pública com filtro por tipo, por área de atuação e busca.
 
 **Fora:** candidatura pela plataforma, chat, upload de imagens, recuperação de senha, moderação/administração, notificações, expiração automática.
 
@@ -29,7 +29,7 @@ Quem procura emprego, estágio, curso ou oficina depende de oportunidades espalh
 
 **Usuário:** id, nome, e-mail (único), senha (hash).
 
-**Oportunidade:** id, publicador da oportunidade (usuário que a cadastrou), título, descrição, tipo, local, modalidade (presencial/remoto/híbrido), contato por e-mail, contato por WhatsApp, link de contato, status (ABERTA/ENCERRADA), data de criação e data de encerramento (preenchida apenas ao encerrar).
+**Oportunidade:** id, publicador da oportunidade (usuário que a cadastrou), título, descrição, tipo, área de atuação, local, modalidade (presencial/remoto/híbrido), contato por e-mail, contato por WhatsApp, link de contato, status (ABERTA/ENCERRADA), data de criação e data de encerramento (preenchida apenas ao encerrar).
 
 ## 6. Regras de negócio
 
@@ -44,7 +44,8 @@ Quem procura emprego, estágio, curso ou oficina depende de oportunidades espalh
 | RN07 | Encerrar não apaga: altera o status para ENCERRADA e registra a data. Não é possível reabrir. |
 | RN08 | Oportunidade encerrada não pode ser editada. |
 | RN09 | E-mail de cadastro é único; senha com no mínimo 8 caracteres, armazenada apenas como hash. |
-| RN10 | A vitrine permite filtro por tipo e busca por texto no título, ordenada da mais recente para a mais antiga. |
+| RN10 | A vitrine permite filtro por tipo e por área (combináveis) e busca por texto no título, ordenada da mais recente para a mais antiga. |
+| RN11 | Toda oportunidade tem uma área de atuação, escolhida de uma lista fixa de 16 áreas. Quem não se encaixa em nenhuma escolhe "Outras áreas". |
 
 ## 7. Critérios de aceitação
 
@@ -58,3 +59,9 @@ Quem procura emprego, estágio, curso ou oficina depende de oportunidades espalh
 | CA06 | Tentar editar ou reabrir oportunidade encerrada retorna 409. | RN07, RN08 |
 | CA07 | Cadastro com e-mail já existente retorna 409; senha curta retorna 400; a senha não é salva em texto puro. | RN09 |
 | CA08 | Filtrar por tipo retorna apenas oportunidades daquele tipo, da mais recente para a mais antiga. | RN10 |
+| CA09 | Filtrar por tipo e área ao mesmo tempo retorna apenas oportunidades que atendem aos dois filtros. | RN10 |
+| CA10 | Oportunidade sem área, ou com área fora da lista, é rejeitada com 400. | RN11 |
+
+## 8. Áreas de atuação
+
+Administração e Escritório, Agronegócio, Alimentação e Gastronomia, Artes e Cultura, Atendimento e Vendas, Beleza e Estética, Comunicação, Marketing e Design, Construção e Manutenção, Educação, Finanças e Contabilidade, Indústria e Produção, Limpeza e Serviços Gerais, Logística e Transporte, Saúde, Tecnologia da Informação e Outras áreas.
