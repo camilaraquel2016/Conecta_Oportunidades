@@ -16,6 +16,7 @@ function criarOportunidade(dados: Partial<Oportunidade>): Oportunidade {
     titulo: 'Oportunidade de teste',
     descricao: 'Descrição de teste com mais de vinte caracteres.',
     tipo: 'EMPREGO',
+    area: 'ADMINISTRACAO',
     local: null,
     modalidade: null,
     contatoEmail: 'teste@exemplo.com',
@@ -100,6 +101,7 @@ describe('OportunidadeService.criar', () => {
     titulo: 'Estágio em TI',
     descricao: 'Estágio para estudantes de tecnologia da informação.',
     tipo: 'ESTAGIO',
+    area: 'TECNOLOGIA',
     contatoEmail: 'vagas@exemplo.com',
   }
 
@@ -193,6 +195,7 @@ describe('OportunidadeService — detalhe, minhas, editar e encerrar', () => {
     titulo: 'Estágio em TI',
     descricao: 'Estágio para estudantes de tecnologia da informação.',
     tipo: 'ESTAGIO',
+    area: 'TECNOLOGIA',
     contatoEmail: 'vagas@exemplo.com',
   }
 
@@ -290,5 +293,76 @@ describe('OportunidadeService — detalhe, minhas, editar e encerrar', () => {
     await expect(service.editar('id-que-nao-existe', DONO, dadosValidos)).rejects.toThrow(
       NaoEncontradoError,
     )
+  })
+})
+
+describe('OportunidadeService — área de atuação', () => {
+  let repositorio: InMemoryOportunidadeRepository
+  let service: OportunidadeService
+
+  const dadosValidos = {
+    titulo: 'Auxiliar administrativo',
+    descricao: 'Vaga para auxiliar administrativo com ensino médio completo.',
+    tipo: 'EMPREGO',
+    area: 'ADMINISTRACAO',
+    contatoEmail: 'rh@exemplo.com',
+  }
+
+  beforeEach(() => {
+    repositorio = new InMemoryOportunidadeRepository()
+    service = new OportunidadeService(repositorio)
+  })
+
+  it('RN11 — grava a área informada', async () => {
+    const criada = await service.criar('publicador-1', dadosValidos)
+
+    expect(criada.area).toBe('ADMINISTRACAO')
+  })
+
+  it('RN11 — rejeita oportunidade sem área', async () => {
+    await expect(
+      service.criar('publicador-1', { ...dadosValidos, area: undefined }),
+    ).rejects.toThrow(ValidacaoError)
+  })
+
+  it('RN11 — rejeita área fora da lista', async () => {
+    await expect(
+      service.criar('publicador-1', { ...dadosValidos, area: 'ASTRONAUTA' }),
+    ).rejects.toThrow(ValidacaoError)
+  })
+
+  it('RN11 — aceita "Outras áreas" para quem não se encaixa em nenhuma', async () => {
+    const criada = await service.criar('publicador-1', { ...dadosValidos, area: 'OUTRAS' })
+
+    expect(criada.area).toBe('OUTRAS')
+  })
+
+  it('RN10 — filtra a vitrine por área', async () => {
+    repositorio.oportunidades.push(
+      criarOportunidade({ titulo: 'Recepcionista', area: 'ADMINISTRACAO' }),
+      criarOportunidade({ titulo: 'Programador', area: 'TECNOLOGIA' }),
+    )
+
+    const resultado = await service.listarVitrine({ area: 'TECNOLOGIA' })
+
+    expect(resultado).toHaveLength(1)
+    expect(resultado[0]?.titulo).toBe('Programador')
+  })
+
+  it('RN10 — combina filtro de tipo e de área', async () => {
+    repositorio.oportunidades.push(
+      criarOportunidade({ titulo: 'Emprego em TI', tipo: 'EMPREGO', area: 'TECNOLOGIA' }),
+      criarOportunidade({ titulo: 'Curso de TI', tipo: 'CURSO', area: 'TECNOLOGIA' }),
+      criarOportunidade({ titulo: 'Emprego administrativo', tipo: 'EMPREGO', area: 'ADMINISTRACAO' }),
+    )
+
+    const resultado = await service.listarVitrine({ tipo: 'EMPREGO', area: 'TECNOLOGIA' })
+
+    expect(resultado).toHaveLength(1)
+    expect(resultado[0]?.titulo).toBe('Emprego em TI')
+  })
+
+  it('RN11 — rejeita filtro com área inválida', async () => {
+    await expect(service.listarVitrine({ area: 'ASTRONAUTA' })).rejects.toThrow(ValidacaoError)
   })
 })
