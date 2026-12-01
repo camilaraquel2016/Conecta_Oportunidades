@@ -1,0 +1,124 @@
+.detalhe {
+  padding-bottom: var(--espaco-5);
+}
+
+.detalhe__grade {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(280px, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.detalhe__principal {
+  padding: 32px;
+}
+
+.detalhe__tipo {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.detalhe__categoria {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  min-width: 0;
+}
+
+.detalhe__data {
+  padding-top: 4px;
+  color: var(--texto-suave);
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.detalhe__principal h1 {
+  margin-bottom: 14px;
+  font-size: clamp(1.6rem, 3.5vw, 2.15rem);
+  font-weight: 800;
+}
+
+.detalhe__info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 0 0 26px;
+  padding: 0;
+  list-style: none;
+  font-weight: 600;
+}
+
+.detalhe__info li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.detalhe__principal h2 {
+  margin-bottom: 8px;
+  font-size: 1.1rem;
+}
+
+/* Mantém as quebras de linha que quem publicou digitou */
+.detalhe__descricao {
+  max-width: 68ch;
+  color: var(--texto-medio);
+  font-size: 1rem;
+  line-height: 1.7;
+  white-space: pre-line;
+}
+
+/* Caixa de contato fica fixa ao rolar a página no computador */
+.detalhe__contato {
+  position: sticky;
+  top: 20px;
+  padding: 24px;
+}
+
+.detalhe__contato h2 {
+  margin-bottom: 16px;
+  font-size: 1.1rem;
+}
+
+.detalhe__contato-texto {
+  margin: 4px 0 18px;
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+}
+
+.detalhe__botoes {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.detalhe__enderecos {
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--texto-suave);
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+
+.detalhe__enderecos span {
+  font-weight: 700;
+}
+
+@media (max-width: 800px) {
+  .detalhe__grade {
+    grid-template-columns: 1fr;
+  }
+
+  .detalhe__principal {
+    padding: 22px;
+  }
+
+  .detalhe__contato {
+    position: static;
+  }
+}

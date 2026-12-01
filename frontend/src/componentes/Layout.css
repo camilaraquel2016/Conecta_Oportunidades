@@ -1,0 +1,171 @@
+.layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.conteudo {
+  flex: 1;
+}
+
+/* Cabeçalho verde-escuro, com a grade sutil de fundo */
+.cabecalho {
+  position: relative;
+  background: var(--verde-escuro);
+  color: #fff;
+}
+
+.cabecalho::before,
+.vitrine-topo::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+}
+
+.cabecalho__conteudo {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espaco-2);
+  min-height: 72px;
+}
+
+.marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  font-weight: 800;
+  font-size: 1.2rem;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+.marca__simbolo {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--verde-escuro);
+  font-size: 1rem;
+}
+
+.cabecalho__acoes {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-1);
+}
+
+.cabecalho__link {
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.cabecalho__link:hover,
+.cabecalho__link.active {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.usuario {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px 5px 5px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.usuario__inicial {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--verde-destaque);
+  color: var(--verde-escuro);
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.rodape {
+  padding: var(--espaco-4) 0;
+  border-top: 1px solid var(--linha);
+  color: var(--texto-suave);
+  font-size: 0.875rem;
+}
+
+/* No celular, os textos encurtam ("Publicar" em vez de "Publicar oportunidade") */
+.marca,
+.cabecalho__link,
+.cabecalho__acoes .botao {
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .so-telas-grandes {
+    display: none;
+  }
+
+  .cabecalho__conteudo {
+    min-height: 60px;
+  }
+
+  /* Logo e botão menores no celular */
+  .marca {
+    gap: 8px;
+    font-size: 1rem;
+  }
+
+  .marca__simbolo {
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+    font-size: 0.875rem;
+  }
+
+  .cabecalho__acoes {
+    gap: 2px;
+  }
+
+  .cabecalho__link {
+    padding: 6px 8px;
+    font-size: 0.875rem;
+  }
+
+  .cabecalho__acoes .botao--claro {
+    min-height: 34px;
+    padding: 0 12px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+  }
+
+  .usuario {
+    padding: 3px;
+  }
+
+  .usuario__inicial {
+    width: 24px;
+    height: 24px;
+  }
+
+  .usuario__nome {
+    display: none;
+  }
+}
