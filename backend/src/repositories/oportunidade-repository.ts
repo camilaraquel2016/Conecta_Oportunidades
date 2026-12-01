@@ -1,8 +1,14 @@
-import type { Oportunidade, StatusOportunidade, TipoOportunidade } from '../domain/oportunidade.js'
+import type {
+  Area,
+  Oportunidade,
+  StatusOportunidade,
+  TipoOportunidade,
+} from '../domain/oportunidade.js'
 
 export interface FiltroOportunidades {
   status: StatusOportunidade
   tipo?: TipoOportunidade
+  area?: Area
   busca?: string
 }
 

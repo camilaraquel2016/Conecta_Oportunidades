@@ -18,9 +18,10 @@ export class PostgresOportunidadeRepository implements OportunidadeRepository {
       `SELECT * FROM oportunidades
        WHERE status = $1
          AND ($2::varchar IS NULL OR tipo = $2)
-         AND ($3::varchar IS NULL OR titulo ILIKE '%' || $3 || '%')
+         AND ($3::varchar IS NULL OR area = $3)
+         AND ($4::varchar IS NULL OR titulo ILIKE '%' || $4 || '%')
        ORDER BY criado_em DESC`,
-      [filtro.status, filtro.tipo ?? null, filtro.busca ?? null],
+      [filtro.status, filtro.tipo ?? null, filtro.area ?? null, filtro.busca ?? null],
     )
 
     return resultado.rows.map(paraOportunidade)
@@ -51,9 +52,9 @@ export class PostgresOportunidadeRepository implements OportunidadeRepository {
     const resultado = await this.pool.query(
       `INSERT INTO oportunidades (
          publicador_id, titulo, descricao, tipo, local, modalidade,
-         contato_email, contato_whatsapp, contato_link, status
+         contato_email, contato_whatsapp, contato_link, status, area
        )
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)
        RETURNING *`,
       [
         dados.publicadorId,
@@ -66,6 +67,7 @@ export class PostgresOportunidadeRepository implements OportunidadeRepository {
         dados.contatoWhatsapp,
         dados.contatoLink,
         dados.status,
+        dados.area,
       ],
     )
 
@@ -82,7 +84,8 @@ export class PostgresOportunidadeRepository implements OportunidadeRepository {
          modalidade = $6,
          contato_email = $7,
          contato_whatsapp = $8,
-         contato_link = $9
+         contato_link = $9,
+         area = $10
        WHERE id = $1
        RETURNING *`,
       [
@@ -95,6 +98,7 @@ export class PostgresOportunidadeRepository implements OportunidadeRepository {
         dados.contatoEmail,
         dados.contatoWhatsapp,
         dados.contatoLink,
+        dados.area,
       ],
     )
 
@@ -121,6 +125,7 @@ function paraOportunidade(linha: any): Oportunidade {
     titulo: linha.titulo,
     descricao: linha.descricao,
     tipo: linha.tipo,
+    area: linha.area,
     local: linha.local,
     modalidade: linha.modalidade,
     contatoEmail: linha.contato_email,

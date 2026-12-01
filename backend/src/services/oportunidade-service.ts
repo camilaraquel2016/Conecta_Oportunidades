@@ -1,6 +1,8 @@
 import {
+  AREAS,
   MODALIDADES,
   TIPOS_OPORTUNIDADE,
+  type Area,
   type Modalidade,
   type Oportunidade,
   type TipoOportunidade,
@@ -20,6 +22,7 @@ import {
 
 export interface FiltroVitrine {
   tipo?: string
+  area?: string
   busca?: string
 }
 
@@ -27,6 +30,7 @@ export interface DadosOportunidade {
   titulo?: unknown
   descricao?: unknown
   tipo?: unknown
+  area?: unknown
   local?: unknown
   modalidade?: unknown
   contatoEmail?: unknown
@@ -41,11 +45,15 @@ export class OportunidadeService {
   constructor(private readonly repositorio: OportunidadeRepository) {}
 
   // RN06: a vitrine pública mostra apenas oportunidades abertas
-  // RN10: filtro por tipo, busca no título, mais recentes primeiro
+  // RN10: filtro por tipo e por área, busca no título, mais recentes primeiro
   async listarVitrine(filtro: FiltroVitrine): Promise<Oportunidade[]> {
     if (filtro.tipo !== undefined && !ehTipoValido(filtro.tipo)) {
       // RN04: tipo deve ser um dos tipos permitidos
       throw new ValidacaoError(`Tipo inválido. Use: ${TIPOS_OPORTUNIDADE.join(', ')}`)
+    }
+    if (filtro.area !== undefined && !ehAreaValida(filtro.area)) {
+      // RN11: área deve ser uma das áreas permitidas
+      throw new ValidacaoError(`Área inválida. Use: ${AREAS.join(', ')}`)
     }
 
     const busca = filtro.busca?.trim()
@@ -53,6 +61,7 @@ export class OportunidadeService {
     return this.repositorio.listar({
       status: 'ABERTA',
       tipo: filtro.tipo,
+      area: filtro.area,
       busca: busca ? busca : undefined,
     })
   }
@@ -128,6 +137,7 @@ function validarDados(dados: DadosOportunidade): DadosEditaveis {
   const titulo = textoOuVazio(dados.titulo)
   const descricao = textoOuVazio(dados.descricao)
   const tipo = textoOuVazio(dados.tipo)
+  const area = textoOuVazio(dados.area)
   const local = textoOuNulo(dados.local)
   const modalidade = textoOuNulo(dados.modalidade)
   const contatoEmail = textoOuNulo(dados.contatoEmail)?.toLowerCase() ?? null
@@ -145,6 +155,11 @@ function validarDados(dados: DadosOportunidade): DadosEditaveis {
   // RN04: tipo deve ser um dos tipos permitidos
   if (!ehTipoValido(tipo)) {
     throw new ValidacaoError(`Tipo inválido. Use: ${TIPOS_OPORTUNIDADE.join(', ')}`)
+  }
+
+  // RN11: toda oportunidade tem uma área, que deve ser uma das áreas permitidas
+  if (!ehAreaValida(area)) {
+    throw new ValidacaoError(`Área inválida. Use: ${AREAS.join(', ')}`)
   }
 
   // Campos opcionais
@@ -176,6 +191,7 @@ function validarDados(dados: DadosOportunidade): DadosEditaveis {
     titulo,
     descricao,
     tipo,
+    area,
     local,
     modalidade,
     contatoEmail,
@@ -186,6 +202,10 @@ function validarDados(dados: DadosOportunidade): DadosEditaveis {
 
 function ehTipoValido(tipo: string): tipo is TipoOportunidade {
   return (TIPOS_OPORTUNIDADE as readonly string[]).includes(tipo)
+}
+
+function ehAreaValida(area: string): area is Area {
+  return (AREAS as readonly string[]).includes(area)
 }
 
 function ehModalidadeValida(modalidade: string): modalidade is Modalidade {
