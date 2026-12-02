@@ -1,4 +1,5 @@
 services:
+  # Banco de dados PostgreSQL
   db:
     image: postgres:17-alpine
     container_name: conecta-db
@@ -11,6 +12,37 @@ services:
     volumes:
       - db_data:/var/lib/postgresql/data
       - ./backend/db/init:/docker-entrypoint-initdb.d
+    # Confere se o banco já aceita conexões antes de ligar o back-end
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d conecta"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # API (Node + Express)
+  backend:
+    build: ./backend
+    container_name: conecta-backend
+    environment:
+      PORT: 3000
+      # Dentro do Docker, o banco é encontrado pelo nome do serviço ("db")
+      DATABASE_URL: postgresql://postgres:postgres@db:5432/conecta
+      # Valor de exemplo para rodar localmente
+      JWT_SECRET: ${JWT_SECRET:-segredo-local-apenas-para-demonstracao}
+    ports:
+      - "3000:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # Site (React gerado pelo Vite, servido pelo Nginx)
+  frontend:
+    build: ./frontend
+    container_name: conecta-frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
 
 volumes:
   db_data:
