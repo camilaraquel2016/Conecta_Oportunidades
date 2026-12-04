@@ -19,9 +19,16 @@ export class PostgresOportunidadeRepository implements OportunidadeRepository {
        WHERE status = $1
          AND ($2::varchar IS NULL OR tipo = $2)
          AND ($3::varchar IS NULL OR area = $3)
-         AND ($4::varchar IS NULL OR titulo ILIKE '%' || $4 || '%')
+         AND ($4::varchar IS NULL OR modalidade = $4)
+         AND ($5::varchar IS NULL OR titulo ILIKE '%' || $5 || '%')
        ORDER BY criado_em DESC`,
-      [filtro.status, filtro.tipo ?? null, filtro.area ?? null, filtro.busca ?? null],
+      [
+        filtro.status,
+        filtro.tipo ?? null,
+        filtro.area ?? null,
+        filtro.modalidade ?? null,
+        filtro.busca ?? null,
+      ],
     )
 
     return resultado.rows.map(paraOportunidade)

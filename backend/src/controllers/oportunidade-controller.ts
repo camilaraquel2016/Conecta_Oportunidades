@@ -5,11 +5,12 @@ export class OportunidadeController {
   constructor(private readonly service: OportunidadeService) {}
 
   listar = async (req: Request, res: Response) => {
-    const { tipo, area, busca } = req.query
+    const { tipo, area, modalidade, busca } = req.query
 
     const oportunidades = await this.service.listarVitrine({
       tipo: typeof tipo === 'string' ? tipo : undefined,
       area: typeof area === 'string' ? area : undefined,
+      modalidade: typeof modalidade === 'string' ? modalidade : undefined,
       busca: typeof busca === 'string' ? busca : undefined,
     })
 

@@ -23,6 +23,7 @@ import {
 export interface FiltroVitrine {
   tipo?: string
   area?: string
+  modalidade?: string
   busca?: string
 }
 
@@ -45,7 +46,7 @@ export class OportunidadeService {
   constructor(private readonly repositorio: OportunidadeRepository) {}
 
   // RN06: a vitrine pública mostra apenas oportunidades abertas
-  // RN10: filtro por tipo e por área, busca no título, mais recentes primeiro
+  // RN10: filtro por tipo, por área e por modalidade, busca no título, mais recentes primeiro
   async listarVitrine(filtro: FiltroVitrine): Promise<Oportunidade[]> {
     if (filtro.tipo !== undefined && !ehTipoValido(filtro.tipo)) {
       // RN04: tipo deve ser um dos tipos permitidos
@@ -55,6 +56,10 @@ export class OportunidadeService {
       // RN11: área deve ser uma das áreas permitidas
       throw new ValidacaoError(`Área inválida. Use: ${AREAS.join(', ')}`)
     }
+    if (filtro.modalidade !== undefined && !ehModalidadeValida(filtro.modalidade)) {
+      // RN10: modalidade do filtro deve ser uma das modalidades permitidas
+      throw new ValidacaoError(`Modalidade inválida. Use: ${MODALIDADES.join(', ')}`)
+    }
 
     const busca = filtro.busca?.trim()
 
@@ -62,6 +67,7 @@ export class OportunidadeService {
       status: 'ABERTA',
       tipo: filtro.tipo,
       area: filtro.area,
+      modalidade: filtro.modalidade,
       busca: busca ? busca : undefined,
     })
   }

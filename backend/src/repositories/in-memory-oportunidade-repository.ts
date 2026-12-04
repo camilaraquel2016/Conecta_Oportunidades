@@ -14,6 +14,7 @@ export class InMemoryOportunidadeRepository implements OportunidadeRepository {
       .filter((op) => op.status === filtro.status)
       .filter((op) => (filtro.tipo ? op.tipo === filtro.tipo : true))
       .filter((op) => (filtro.area ? op.area === filtro.area : true))
+      .filter((op) => (filtro.modalidade ? op.modalidade === filtro.modalidade : true))
       .filter((op) =>
         filtro.busca ? op.titulo.toLowerCase().includes(filtro.busca.toLowerCase()) : true,
       )

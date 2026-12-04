@@ -16,12 +16,12 @@ Quem procura emprego, estágio, curso ou oficina depende de oportunidades espalh
 1. O publicador se cadastra e faz login.
 2. Cadastra uma oportunidade com título, descrição, tipo, área de atuação e ao menos um contato.
 3. A oportunidade aparece na vitrine pública.
-4. O visitante filtra por tipo e por área ou busca por texto, abre a oportunidade e clica no contato (e-mail, WhatsApp ou link).
+4. O visitante filtra por tipo, por área e por modalidade ou busca por texto, abre a oportunidade e clica no contato (e-mail, WhatsApp ou link).
 5. O publicador edita ou encerra a oportunidade; a encerrada deixa de aparecer na vitrine.
 
 ## 4. Escopo
 
-**Dentro:** cadastro e login; criar, editar e encerrar oportunidades próprias; vitrine pública com filtro por tipo, por área de atuação e busca.
+**Dentro:** cadastro e login; criar, editar e encerrar oportunidades próprias; vitrine pública com filtro por tipo, por área de atuação, por modalidade e busca.
 
 **Fora:** candidatura pela plataforma, chat, upload de imagens, recuperação de senha, moderação/administração, notificações, expiração automática.
 
@@ -44,7 +44,7 @@ Quem procura emprego, estágio, curso ou oficina depende de oportunidades espalh
 | RN07 | Encerrar não apaga: altera o status para ENCERRADA e registra a data. Não é possível reabrir. |
 | RN08 | Oportunidade encerrada não pode ser editada. |
 | RN09 | E-mail de cadastro é único; senha com no mínimo 8 caracteres, armazenada apenas como hash. |
-| RN10 | A vitrine permite filtro por tipo e por área (combináveis) e busca por texto no título, ordenada da mais recente para a mais antiga. |
+| RN10 | A vitrine permite filtro por tipo, por área e por modalidade (combináveis) e busca por texto no título, ordenada da mais recente para a mais antiga. |
 | RN11 | Toda oportunidade tem uma área de atuação, escolhida de uma lista fixa de 16 áreas. Quem não se encaixa em nenhuma escolhe "Outras áreas". |
 
 ## 7. Critérios de aceitação
@@ -61,6 +61,7 @@ Quem procura emprego, estágio, curso ou oficina depende de oportunidades espalh
 | CA08 | Filtrar por tipo retorna apenas oportunidades daquele tipo, da mais recente para a mais antiga. | RN10 |
 | CA09 | Filtrar por tipo e área ao mesmo tempo retorna apenas oportunidades que atendem aos dois filtros. | RN10 |
 | CA10 | Oportunidade sem área, ou com área fora da lista, é rejeitada com 400. | RN11 |
+| CA11 | Filtrar por modalidade retorna apenas oportunidades abertas daquela modalidade, combinável com tipo e área; modalidade fora da lista retorna 400. | RN10 |
 
 ## 8. Áreas de atuação
 

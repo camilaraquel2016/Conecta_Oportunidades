@@ -20,6 +20,7 @@ Registro das ferramentas de IA usadas no projeto, em quais tarefas, limitações
 | 01/12/2026 | Front-end | Propostas de layout e geração das telas em React | A equipe recusou várias propostas visuais e escolheu o layout final (cores, cartões, filtros e versão para celular) | Teste manual no navegador, no computador e no celular |
 | 01/12/2026 | Dados de demonstração (seed) | Geração de publicadores e oportunidades fictícias de Teresina | A equipe pediu mais variedade de áreas e bairros e removeu itens que não queria | Execução do seed no banco e conferência na vitrine |
 | 02/12/2026 | Docker e README | Dockerfiles, Nginx e instruções de execução | A equipe simplificou o README para duas formas de rodar (com e sem Docker) | Projeto executado com `docker compose up --build` |
+| 04/12/2026 | Filtro por modalidade na vitrine (RN10) | Filtro `?modalidade=` em `GET /oportunidades` (controller, service, repositórios), testes e atualização da RN10/CA11 na especificação | _A preencher pela equipe após revisão_ | `tsc --noEmit` sem erros e 52 testes passando (`npm test`) |
 
 ## Limitações observadas
 

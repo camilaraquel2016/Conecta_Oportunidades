@@ -366,3 +366,58 @@ describe('OportunidadeService — área de atuação', () => {
     await expect(service.listarVitrine({ area: 'ASTRONAUTA' })).rejects.toThrow(ValidacaoError)
   })
 })
+describe('OportunidadeService — filtro por modalidade', () => {
+  let repositorio: InMemoryOportunidadeRepository
+  let service: OportunidadeService
+
+  beforeEach(() => {
+    repositorio = new InMemoryOportunidadeRepository()
+    service = new OportunidadeService(repositorio)
+  })
+
+  it('RN10 — filtra a vitrine por modalidade', async () => {
+    repositorio.oportunidades.push(
+      criarOportunidade({ titulo: 'Vaga remota', modalidade: 'REMOTO' }),
+      criarOportunidade({ titulo: 'Vaga presencial', modalidade: 'PRESENCIAL' }),
+      criarOportunidade({ titulo: 'Vaga sem modalidade', modalidade: null }),
+    )
+
+    const resultado = await service.listarVitrine({ modalidade: 'REMOTO' })
+
+    expect(resultado).toHaveLength(1)
+    expect(resultado[0]?.titulo).toBe('Vaga remota')
+  })
+
+  it('RN10 — combina modalidade com tipo e área', async () => {
+    repositorio.oportunidades.push(
+      criarOportunidade({ titulo: 'Alvo', tipo: 'EMPREGO', area: 'TECNOLOGIA', modalidade: 'HIBRIDO' }),
+      criarOportunidade({ titulo: 'Outro tipo', tipo: 'CURSO', area: 'TECNOLOGIA', modalidade: 'HIBRIDO' }),
+      criarOportunidade({ titulo: 'Outra área', tipo: 'EMPREGO', area: 'SAUDE', modalidade: 'HIBRIDO' }),
+      criarOportunidade({ titulo: 'Outra modalidade', tipo: 'EMPREGO', area: 'TECNOLOGIA', modalidade: 'REMOTO' }),
+    )
+
+    const resultado = await service.listarVitrine({
+      tipo: 'EMPREGO',
+      area: 'TECNOLOGIA',
+      modalidade: 'HIBRIDO',
+    })
+
+    expect(resultado).toHaveLength(1)
+    expect(resultado[0]?.titulo).toBe('Alvo')
+  })
+
+  it('RN06 — filtro por modalidade não traz oportunidades encerradas', async () => {
+    repositorio.oportunidades.push(
+      criarOportunidade({ titulo: 'Aberta', modalidade: 'REMOTO' }),
+      criarOportunidade({ titulo: 'Encerrada', modalidade: 'REMOTO', status: 'ENCERRADA' }),
+    )
+
+    const resultado = await service.listarVitrine({ modalidade: 'REMOTO' })
+
+    expect(resultado.map((op) => op.titulo)).toEqual(['Aberta'])
+  })
+
+  it('RN10 — rejeita filtro com modalidade inválida', async () => {
+    await expect(service.listarVitrine({ modalidade: 'LUA' })).rejects.toThrow(ValidacaoError)
+  })
+})
