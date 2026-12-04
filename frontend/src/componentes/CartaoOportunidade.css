@@ -1,6 +1,7 @@
 .cartao {
   display: flex;
   flex-direction: column;
+  min-width: 0;
   height: 100%;
   padding: 20px;
   transition: border-color 0.15s, box-shadow 0.15s;
@@ -25,6 +26,7 @@
   color: var(--verde-texto);
   font-size: 0.85rem;
   font-weight: 800;
+  overflow-wrap: anywhere;
 }
 
 /* Data no canto superior direito, discreta */
@@ -40,6 +42,7 @@
   font-size: 1.25rem;
   font-weight: 800;
   line-height: 1.3;
+  overflow-wrap: anywhere;
 }
 
 .cartao__titulo a {
@@ -66,14 +69,18 @@
   display: flex;
   align-items: center;
   gap: 5px;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
-/* Mostra no máximo 3 linhas da descrição */
+/* Mostra no máximo 3 linhas da descrição
+   e quebra palavras ou links longos demais */
 .cartao__descricao {
   display: -webkit-box;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
+  overflow-wrap: anywhere;
   margin-bottom: 16px;
   color: var(--texto-medio);
   font-size: 0.9rem;
@@ -119,4 +126,3 @@
 .contato-rapido:hover {
   border-color: var(--verde);
 }
-

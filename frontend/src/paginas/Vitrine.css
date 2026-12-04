@@ -147,11 +147,16 @@
 
 .resultados__grade {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
   gap: 16px;
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+/* Deixa cada card encolher abaixo da largura do conteúdo */
+.resultados__grade > li {
+  min-width: 0;
 }
 
 /* Seções por tipo (visão "Todas") */
@@ -225,7 +230,7 @@
   }
 
   .resultados__grade {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .secao__titulo {
