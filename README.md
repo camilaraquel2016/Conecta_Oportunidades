@@ -196,7 +196,7 @@ Os services dependem de **interfaces** de repositório, e não do PostgreSQL dir
 
 | Método | Rota | Login | Descrição |
 |---|---|---|---|
-| GET | `/oportunidades?tipo=&area=&busca=` | Não | Vitrine: oportunidades abertas, com filtros |
+| GET | `/oportunidades?tipo=&area=&modalidade=&busca=` | Não | Vitrine: oportunidades abertas, com filtros |
 | GET | `/oportunidades/:id` | Não | Detalhe de uma oportunidade aberta |
 | GET | `/oportunidades/minhas` | Sim | Oportunidades do usuário logado |
 | POST | `/oportunidades` | Sim | Cria uma oportunidade |

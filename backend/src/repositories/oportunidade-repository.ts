@@ -1,5 +1,6 @@
 import type {
   Area,
+  Modalidade,
   Oportunidade,
   StatusOportunidade,
   TipoOportunidade,
@@ -9,6 +10,7 @@ export interface FiltroOportunidades {
   status: StatusOportunidade
   tipo?: TipoOportunidade
   area?: Area
+  modalidade?: Modalidade
   busca?: string
 }
 

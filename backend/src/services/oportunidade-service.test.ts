@@ -66,6 +66,25 @@ describe('OportunidadeService.listarVitrine', () => {
     expect(resultado[0]?.tipo).toBe('CURSO')
   })
 
+  it('RN10 — filtra por modalidade', async () => {
+    repositorio.oportunidades.push(
+      criarOportunidade({ titulo: 'Vaga remota', modalidade: 'REMOTO' }),
+      criarOportunidade({ titulo: 'Vaga presencial', modalidade: 'PRESENCIAL' }),
+      criarOportunidade({ titulo: 'Sem modalidade', modalidade: null }),
+    )
+
+    const resultado = await service.listarVitrine({ modalidade: 'REMOTO' })
+
+    expect(resultado).toHaveLength(1)
+    expect(resultado[0]?.titulo).toBe('Vaga remota')
+  })
+
+  it('rejeita modalidade inválida no filtro com ValidacaoError', async () => {
+    await expect(service.listarVitrine({ modalidade: 'A_DISTANCIA' })).rejects.toThrow(
+      ValidacaoError,
+    )
+  })
+
   it('RN10 — busca ignora espaços nas pontas', async () => {
     repositorio.oportunidades.push(
       criarOportunidade({ titulo: 'Estágio em TI' }),
