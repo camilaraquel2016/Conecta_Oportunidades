@@ -1,4 +1,6 @@
+
 .detalhe {
+  min-width: 0;
   padding-bottom: var(--espaco-5);
 }
 
@@ -7,10 +9,13 @@
   grid-template-columns: minmax(0, 1.6fr) minmax(280px, 1fr);
   gap: 20px;
   align-items: start;
+  min-width: 0;
 }
 
 .detalhe__principal {
+  min-width: 0;
   padding: 32px;
+  overflow-wrap: anywhere;
 }
 
 .detalhe__tipo {
@@ -56,26 +61,26 @@
   display: flex;
   align-items: center;
   gap: 6px;
+  min-width: 0;
 }
 
-.detalhe__principal h2 {
-  margin-bottom: 8px;
-  font-size: 1.1rem;
-}
-
-/* Mantém as quebras de linha que quem publicou digitou */
+/* Mantém as quebras de linha digitadas por quem publicou */
 .detalhe__descricao {
   max-width: 68ch;
+  min-width: 0;
   color: var(--texto-medio);
   font-size: 1rem;
   line-height: 1.7;
   white-space: pre-line;
+  overflow-wrap: anywhere;
+  word-break: normal;
 }
 
-/* Caixa de contato fica fixa ao rolar a página no computador */
+/* Caixa de contato fixa ao rolar a página no computador */
 .detalhe__contato {
   position: sticky;
   top: 20px;
+  min-width: 0;
   padding: 24px;
 }
 
@@ -111,7 +116,7 @@
 
 @media (max-width: 800px) {
   .detalhe__grade {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .detalhe__principal {

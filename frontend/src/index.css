@@ -1,3 +1,4 @@
+
 /* =========================================================
    Tokens do Conecta Oportunidades
    ========================================================= */
@@ -42,10 +43,18 @@
 /* =========================================================
    Base
    ========================================================= */
+
 *,
 *::before,
 *::after {
   box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 body {
@@ -73,6 +82,18 @@ p {
 
 a {
   color: inherit;
+}
+
+/* Permite quebrar textos muito longos sem espaços */
+p,
+h1,
+h2,
+h3,
+span,
+a,
+li {
+  overflow-wrap: anywhere;
+  word-break: normal;
 }
 
 button,
@@ -122,14 +143,19 @@ textarea {
 /* =========================================================
    Caixa branca usada em todas as telas
    ========================================================= */
+
 .caixa {
+  min-width: 0;
   background: var(--superficie);
   border: 1.5px solid var(--linha);
   border-radius: var(--raio);
   box-shadow: var(--sombra);
 }
 
-/* Tipo da oportunidade em destaque (etiqueta verde) e a área embaixo, em texto normal */
+/* =========================================================
+   Selos e categorias
+   ========================================================= */
+
 .selo-categoria {
   display: inline-flex;
   align-items: center;
@@ -171,6 +197,7 @@ textarea {
 /* =========================================================
    Botões
    ========================================================= */
+
 .botao {
   display: inline-flex;
   align-items: center;
@@ -248,7 +275,7 @@ textarea {
   width: 100%;
 }
 
-/* Link "Voltar" no topo das telas internas */
+/* Link Voltar no topo das telas internas */
 .voltar {
   display: inline-flex;
   align-items: center;
@@ -266,6 +293,7 @@ textarea {
 /* =========================================================
    Formulários
    ========================================================= */
+
 .campo {
   display: flex;
   flex-direction: column;
@@ -323,7 +351,10 @@ textarea.campo__entrada {
   font-size: 0.9rem;
 }
 
-/* Estados de lista vazia, erro e carregando */
+/* =========================================================
+   Estados de lista vazia, erro e carregando
+   ========================================================= */
+
 .aviso-carregando {
   padding: var(--espaco-4) 0;
   color: var(--texto-suave);

@@ -1,3 +1,4 @@
+
 /* Topo verde-escuro com título e busca */
 .vitrine-topo {
   position: relative;
@@ -99,7 +100,7 @@
   background: rgba(255, 255, 255, 0.2);
 }
 
-/* Lista de áreas, com a setinha desenhada no CSS */
+/* Lista de áreas */
 .seletor-area {
   width: 260px;
   min-height: 38px;
@@ -134,6 +135,7 @@
 
 /* Lista de oportunidades */
 .resultados {
+  min-width: 0;
   padding-top: 1.25rem;
   padding-bottom: var(--espaco-5);
 }
@@ -147,15 +149,17 @@
 
 .resultados__grade {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
   gap: 16px;
   margin: 0;
   padding: 0;
   list-style: none;
+  min-width: 0;
 }
 
-/* Seções por tipo (visão "Todas") */
+/* Seções por tipo (visão Todas) */
 .secao {
+  min-width: 0;
   margin-bottom: 32px;
 }
 
@@ -171,7 +175,7 @@
   font-weight: 800;
 }
 
-/* Botão "Ver todos" ao lado do nome da seção */
+/* Botão Ver todos */
 .ver-todos {
   display: inline-flex;
   align-items: center;
@@ -197,7 +201,7 @@
   line-height: 1;
 }
 
-/* No celular: os tipos quebram em linhas e a área fica embaixo */
+/* Responsividade */
 @media (max-width: 760px) {
   .barra-filtros {
     flex-direction: column;
@@ -225,7 +229,7 @@
   }
 
   .resultados__grade {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .secao__titulo {
