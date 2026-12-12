@@ -231,3 +231,5 @@ Rotas com login exigem o cabeçalho `Authorization: Bearer <token>`.
 | [`docs/evidencias/`](docs/evidencias/) | Prints das execuções dos testes |
 
 **Versão candidata:** tag `v0.1-candidata`.
+
+**Entrega final:** 11/12/2026 — Tópicos Especiais em Programação.
