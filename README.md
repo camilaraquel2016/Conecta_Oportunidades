@@ -230,6 +230,6 @@ Rotas com login exigem o cabeçalho `Authorization: Bearer <token>`.
 | [`docs/registro_ia.md`](docs/registro_ia.md) | Registro do uso de IA no projeto |
 | [`docs/evidencias/`](docs/evidencias/) | Prints das execuções dos testes |
 
-**Versão candidata:** tag `v0.1-candidata`.
+**Versão final da entrega:** tag `v1.0`.
 
 **Entrega final:** 11/12/2026 — Tópicos Especiais em Programação.
